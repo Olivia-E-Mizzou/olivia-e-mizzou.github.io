@@ -133,7 +133,7 @@ h2 {
 
 .home-service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-top: 24px;
 }
@@ -288,13 +288,34 @@ ul li {
   margin-bottom: 8px;
 }
 
-/* Reflection Page Box Model */
+/* Reflection Page Layout */
+.reflection-page main {
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
 .reflection-box {
   background-color: #AFCBDF;
   padding: 24px;
-  margin: 24px;
+  margin: 24px 0;
   border: 2px solid #263B50;
   border-radius: 12px;
+}
+
+/* Reflection section headings */
+.reflection-box h3 {
+  color: #263B50;
+  margin: 28px 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid #D4C7B8;
+  font-size: 22px;
+}
+
+.reflection-box h3:first-child {
+  margin-top: 0;
 }
 
 /* Style the first letter of the first reflection paragraph */
@@ -304,14 +325,13 @@ ul li {
   font-weight: bold;
 }
 
-/* Indent the first line of every other reflection paragraph */
+/* Indent alternating reflection paragraphs */
 .reflection-box p:nth-of-type(odd) {
   text-indent: 2em;
 }
 
 /* Highlight the selected reflection section */
-.reflection-box p:target,
-.reflection-box #experience:target + p {
+.reflection-box h3:target {
   background-color: #FFFFFF;
   outline: 3px solid #263B50;
   outline-offset: 4px;
@@ -789,9 +809,11 @@ ul li {
 
 /* Highlight a service reached through an anchor link */
 .service-card:target {
-  outline: 4px solid #AFCBDF;
+  outline: 4px solid #263B50;
   outline-offset: 4px;
+  box-shadow: 0 0 0 4px #AFCBDF, 0 4px 12px rgba(38, 59, 80, 0.30);
 }
+
 /* Responsive Service Comparison Table */
 .lesson-table-section {
   margin-top: 40px;
@@ -921,6 +943,91 @@ ul li {
   }
   
   .project-page footer {
+    padding: 18px;
+  }
+}
+
+/* Custom font from Google Fonts applied to site */
+h1,
+h2,
+h3 {
+  font-family: "Montserrat", "Trebuchet MS", Arial, sans-serif;
+}
+
+/* Custom styles for all <h1> elements */
+h1 {
+  letter-spacing: 1px;
+  text-shadow: 1px 2px 3px rgba(38, 59, 80, 0.20);
+}
+
+/* Custom styles for all <h2> elements */
+h2 {
+  letter-spacing: 0.5px;
+}
+
+/* Footer icon hover animation */
+.contact-icon {
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.contact-icon:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 6px rgba(38, 59, 80, 0.55));
+}
+
+/* Shared footer styling for About and Reflection pages */
+.about-page footer,
+.reflection-page footer {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.65), rgba(175, 203, 223, 0.65)),
+    url("media/footer-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #263B50;
+  padding: 24px;
+  margin-top: 40px;
+  border-top: 3px solid #263B50;
+  font-family: Verdana, Geneva, sans-serif;
+}
+
+.about-page footer p,
+.reflection-page footer p {
+  color: #263B50;
+  margin: 8px 0;
+}
+
+.about-page footer .contact-item,
+.reflection-page footer .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-page footer .contact-icon,
+.reflection-page footer .contact-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Reflection and shared footer mobile adjustments */
+@media screen and (max-width: 600px) {
+  .reflection-page main {
+    margin: 24px auto;
+    padding: 0 15px;
+  }
+
+  .reflection-page .reflection-box {
+    padding: 20px;
+  }
+
+  .reflection-box h3 {
+    font-size: 20px;
+  }
+
+  .about-page footer,
+  .reflection-page footer {
     padding: 18px;
   }
 }
