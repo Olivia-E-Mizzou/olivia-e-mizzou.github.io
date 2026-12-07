@@ -1318,3 +1318,14 @@ h2 {
     max-height: 480px;
   }
 }
+
+/* Keep the About media feature wide on tablet screens */
+@media screen and (min-width: 651px) and (max-width: 900px) {
+  .about-grid {
+    grid-template-areas:
+      "photo biography"
+      "services services"
+      "locations locations"
+      "video video";
+  }
+}
