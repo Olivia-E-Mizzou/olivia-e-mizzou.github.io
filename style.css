@@ -1329,3 +1329,48 @@ h2 {
       "video video";
   }
 }
+
+/* Services page image-card refinements */
+.service-card {
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 16px rgba(38, 59, 80, 0.22);
+}
+
+.service-card-image {
+  display: block;
+  width: 100%;
+  height: 230px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(38, 59, 80, 0.14);
+}
+
+/* Decorative line below each service heading */
+.service-card h2::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin-top: 12px;
+  background-color: #8EACC0;
+  border-radius: 3px;
+}
+
+/* Soften the information panels inside each service card */
+.service-card .service-artifact ul {
+  background-color: rgba(255, 255, 255, 0.38);
+  border: 1px solid #A7C6D9;
+  border-radius: 12px;
+}
+
+@media screen and (max-width: 600px) {
+  .service-card-image {
+    height: 210px;
+  }
+}
