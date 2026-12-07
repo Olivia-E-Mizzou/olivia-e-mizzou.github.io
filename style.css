@@ -1201,3 +1201,120 @@ h2 {
     opacity: 1;
   }
 }
+
+/* Softer blue tile styling across the website */
+.home-service-card,
+.home-coach,
+.about-grid > section,
+.service-card,
+.contact-form,
+.reflection-box {
+  background-color: #DCECF6;
+  border: 1px solid #B8D3E4;
+  box-shadow: 0 4px 12px rgba(38, 59, 80, 0.16);
+}
+
+/* Homepage service card refinements */
+.home-service-card {
+  background: linear-gradient(135deg, #DDF0FA, #C9E1F0);
+  border-radius: 18px;
+}
+
+.home-service-card img {
+  width: calc(100% - 32px);
+  height: 230px;
+  min-height: 0;
+  margin: 16px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* Small decorative line below each card heading */
+.home-service-card h3::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: 12px;
+  background-color: #8EACC0;
+  border-radius: 3px;
+}
+
+/* Arrow beside each Learn More link */
+.home-service-card a::after {
+  content: " →";
+  display: inline-block;
+  margin-left: 8px;
+  color: #587A92;
+  font-size: 22px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.home-service-card a:hover::after,
+.home-service-card a:focus::after {
+  transform: translateX(4px);
+}
+
+/* Inset About page profile photograph */
+.about-photo-section {
+  padding: 16px;
+}
+
+.coach-photo {
+  border-radius: 14px;
+}
+
+/* About page video and Nutcracker feature */
+.about-media-grid {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 30px;
+  text-align: left;
+}
+
+.about-media-grid .resume-video {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 14px;
+}
+
+.nutcracker-feature {
+  margin: 0;
+}
+
+.nutcracker-feature img {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(38, 59, 80, 0.18);
+}
+
+.nutcracker-feature figcaption {
+  color: #263B50;
+  margin-top: 10px;
+  font-family: "Montserrat", "Trebuchet MS", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+@media screen and (max-width: 700px) {
+  .home-service-card img {
+    width: calc(100% - 32px);
+    margin: 16px;
+  }
+
+  .about-media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nutcracker-feature img {
+    height: auto;
+    max-height: 480px;
+  }
+}
