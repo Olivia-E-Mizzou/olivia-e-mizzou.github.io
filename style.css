@@ -1469,9 +1469,9 @@ h2 {
 
 .contact-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   grid-template-areas:
-    "title name"
+    "name title"
     "email service"
     "message message"
     "button button";
