@@ -1446,3 +1446,88 @@ h2 {
     padding: 22px;
   }
 }
+
+/* Contact page final refinements */
+.contact-content {
+  max-width: 900px;
+}
+
+.contact-content > h1,
+.contact-content > p {
+  text-align: center;
+}
+
+.contact-content > h1::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 3px;
+  margin: 14px auto 0;
+  background-color: #8EACC0;
+  border-radius: 3px;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "title name"
+    "email service"
+    "message message"
+    "button button";
+  gap: 22px;
+  background: linear-gradient(135deg, #DDF0FA, #C9E1F0);
+  border-radius: 18px;
+}
+
+.contact-form .form-group {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.contact-form .form-group:nth-of-type(1) {
+  grid-area: title;
+}
+
+.contact-form .form-group:nth-of-type(2) {
+  grid-area: name;
+}
+
+.contact-form .form-group:nth-of-type(3) {
+  grid-area: email;
+}
+
+.contact-form .form-group:nth-of-type(4) {
+  grid-area: message;
+}
+
+.contact-form .form-group:nth-of-type(5) {
+  grid-area: service;
+}
+
+.contact-form button {
+  grid-area: button;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-form button:hover,
+.contact-form button:focus {
+  transform: translateY(-2px);
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 600px) {
+  .contact-form {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "name"
+      "email"
+      "service"
+      "message"
+      "button";
+    gap: 18px;
+  }
+}
