@@ -1288,8 +1288,8 @@ h2 {
 .nutcracker-feature img {
   display: block;
   width: 100%;
-  height: 460px;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(38, 59, 80, 0.18);
 }
@@ -1315,7 +1315,7 @@ h2 {
 
   .nutcracker-feature img {
     height: auto;
-    max-height: 480px;
+    object-fit: contain;
   }
 }
 
@@ -1372,5 +1372,77 @@ h2 {
 @media screen and (max-width: 600px) {
   .service-card-image {
     height: 210px;
+  }
+}
+
+/* Reflection page tile refinements */
+.reflection-introduction {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.reflection-introduction h1 {
+  margin-bottom: 10px;
+}
+
+.reflection-introduction h2 {
+  margin: 0 0 14px;
+}
+
+.reflection-introduction p {
+  color: #263B50;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.reflection-box {
+  display: grid;
+  gap: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.reflection-entry {
+  background: linear-gradient(135deg, #DDF0FA, #C9E1F0);
+  padding: 28px;
+  border: 1px solid #B8D3E4;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(38, 59, 80, 0.16);
+  scroll-margin-top: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reflection-entry:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 16px rgba(38, 59, 80, 0.22);
+}
+
+.reflection-entry h3 {
+  margin-top: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Decorative line below each reflection heading */
+.reflection-entry h3::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin-top: 12px;
+  background-color: #8EACC0;
+  border-radius: 3px;
+}
+
+.reflection-entry p {
+  line-height: 1.7;
+}
+
+@media screen and (max-width: 600px) {
+  .reflection-entry {
+    padding: 22px;
   }
 }
