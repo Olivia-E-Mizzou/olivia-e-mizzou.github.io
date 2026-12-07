@@ -1031,3 +1031,173 @@ h2 {
     padding: 18px;
   }
 }
+
+/* Homepage image slideshow and service card updates */
+.home-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr);
+  min-height: 500px;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background-color: #F4F8FB;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 46px;
+}
+
+.home-page .hero-copy blockquote {
+  margin: 0 0 18px;
+}
+
+.home-page .hero-copy p:not(.hero-eyebrow) {
+  max-width: 600px;
+  margin: 0 0 24px;
+}
+
+.home-page .hero-copy .hero-button {
+  align-self: flex-start;
+}
+
+.hero-slideshow {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  background-color: #AFCBDF;
+}
+
+.hero-slideshow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 0 0 18px 4px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: hero-crossfade 18s infinite;
+}
+
+.hero-slide-one {
+  animation-delay: 0s;
+}
+
+.hero-slide-two {
+  animation-delay: 6s;
+}
+
+.hero-slide-three {
+  animation-delay: 12s;
+}
+
+.hero-slideshow:hover .hero-slide {
+  animation-play-state: paused;
+}
+
+@keyframes hero-crossfade {
+  0%,
+  28% {
+    opacity: 1;
+  }
+
+  33%,
+  95% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.home-service-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  padding: 0;
+  overflow: hidden;
+  background-color: #E8F3FA;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 14px rgba(38, 59, 80, 0.30);
+}
+
+.home-service-card-text {
+  padding: 24px;
+}
+
+.home-service-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 900px) {
+  .home-page .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-slideshow {
+    min-height: 360px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .home-page .hero {
+    padding: 0;
+  }
+
+  .hero-copy {
+    align-items: center;
+    padding: 40px 22px;
+    text-align: center;
+  }
+
+  .home-page .hero-copy p:not(.hero-eyebrow) {
+    margin: 0 auto 24px;
+  }
+
+  .home-page .hero-copy .hero-button {
+    align-self: center;
+  }
+
+  .hero-slideshow {
+    min-height: 300px;
+  }
+
+  .home-service-card {
+    grid-template-columns: 1fr;
+  }
+
+  .home-service-card img {
+    grid-row: 1;
+    height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    opacity: 0;
+    animation: none;
+  }
+
+  .hero-slide:first-child {
+    opacity: 1;
+  }
+}
